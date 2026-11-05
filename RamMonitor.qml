@@ -72,9 +72,6 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     iconComponent: ring
-    slotSize: Style.bar.iconSlot
-    opticalSize: Style.bar.iconCanvas
-    fontSize: Style.bar.iconFont
     tooltipText: root.hasData ? "RAM: " + root.usagePercent + "%\n" + root.usedG + "G / " + root.totalG + "G" : "RAM: loading..."
     onPressed: {
       if (root.bar) root.bar.run("omarchy-launch-floating-terminal-with-presentation btop")

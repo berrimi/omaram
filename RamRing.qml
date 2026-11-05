@@ -11,18 +11,16 @@ Item {
   property real lineWidth: Style.spacing.xs
   property color trackColor: Qt.rgba(color.r, color.g, color.b, 0.25)
 
-  implicitWidth: Style.bar.iconFont
-  implicitHeight: Style.bar.iconFont
+  implicitWidth: Style.bar.iconSize
+  implicitHeight: Style.bar.iconSize
 
   property real shown: value
   Behavior on shown { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
   Behavior on color { ColorAnimation { duration: 250 } }
 
-  // Outer diameter. Bar glyphs paint ~11px of ink inside their 13px font box
-  // (battery 12, speaker/headphones 11), and a circle reads fuller than a
-  // glyph, so cap here to keep the ring the same visual size as its neighbours.
-  // ponytail: fixed to this font's ink; bump the token if the bar font changes.
-  property real diameter: Math.min(width, height, Style.font.iconSmall)
+  // BarIconContent already fits these bounds to Style.bar.iconSize; keep the
+  // ring's own geometry at that target so the stroke stays additive.
+  property real diameter: Math.min(width, height)
   readonly property real r: Math.max(0, (diameter - lineWidth) / 2)
 
   Shape {
