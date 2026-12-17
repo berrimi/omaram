@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 BarWidget {
   id: root
@@ -10,15 +10,16 @@ BarWidget {
   property string usedG: ""
   property string totalG: ""
   property bool hasData: false
-  readonly property color warnColor: Color.accent
-  readonly property color critColor: bar ? bar.urgent : Color.urgent
+  readonly property bool vertical: root.bar ? root.bar.vertical : false
+  readonly property color warnColor: Commons.Color.accent
+  readonly property color critColor: bar ? bar.urgent : Commons.Color.urgent
   property int warnThreshold: 80
   property int critEnter: 92
   property int critExit: 88
   property bool critical: false
   readonly property color tierColor: critical ? critColor
     : usagePercent >= warnThreshold ? warnColor
-    : (bar ? bar.barForeground : Color.foreground)
+    : (bar ? bar.barForeground : Commons.Color.foreground)
   function refresh() {
     if (!memInfoProc.running) memInfoProc.running = true
   }

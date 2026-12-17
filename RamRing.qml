@@ -1,12 +1,13 @@
 import QtQuick
 import QtQuick.Shapes
+import qs.Commons as Commons
 import qs.Commons
 
 Item {
   id: ring
 
   property real value: 0            // 0..100
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
   property bool critical: false
   property real lineWidth: Style.spacing.xs
   property color trackColor: Qt.rgba(color.r, color.g, color.b, 0.25)
